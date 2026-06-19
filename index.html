@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferragial — Manual de Marca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white:  #FFFFFF;
+      --cream:  #F5F0E8;
+      --ink:    #1A1A1A;
+      --muted:  #6B6B6B;
+      --light:  #C8C0B8;
+      --rose:   #E8C4BF;
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SIDEBAR NAV ── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 220px;
+      height: 100vh;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      padding: 48px 32px;
+      z-index: 100;
+    }
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+    .sidebar-logo svg {
+      width: 48px; height: 48px;
+      color: var(--white);
+      filter: brightness(0) invert(1);
+    }
+    .sidebar-logo span {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0.9;
+    }
+    .sidebar-title {
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 20px;
+    }
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sidebar nav a {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sidebar nav a::before {
+      content: '';
+      width: 16px;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      transition: width 0.2s, background 0.2s;
+    }
+    .sidebar nav a:hover { color: rgba(255,255,255,0.9); }
+    .sidebar nav a:hover::before { width: 24px; background: var(--rose); }
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 9px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.1em;
+      line-height: 1.8;
+    }
+
+    /* ── MAIN ── */
+    main {
+      margin-left: 220px;
+      min-height: 100vh;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-num {
+      position: absolute;
+      top: 80px; right: 80px;
+      font-family: var(--serif);
+      font-size: 200px;
+      font-weight: 300;
+      color: rgba(26,26,26,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+    .cover-label {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .cover-title {
+      font-family: var(--serif);
+      font-size: clamp(56px, 7vw, 96px);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 40px;
+    }
+    .cover-title em { font-style: italic; }
+    .cover-line {
+      width: 64px;
+      height: 1px;
+      background: rgba(26,26,26,0.2);
+      margin-bottom: 24px;
+    }
+    .cover-sub {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      max-width: 400px;
+      line-height: 1.7;
+    }
+
+    /* ── CHAPTER ── */
+    .chapter {
+      padding: 100px 80px;
+      border-bottom: 1px solid rgba(26,26,26,0.06);
+    }
+    .chapter:last-child { border-bottom: none; }
+    .chapter-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 64px;
+    }
+    .chapter-num {
+      font-family: var(--serif);
+      font-size: 80px;
+      font-weight: 300;
+      color: rgba(26,26,26,0.07);
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: -8px;
+    }
+    .chapter-meta { flex: 1; }
+    .chapter-tag {
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    /* ── RULE BLOCK ── */
+    .rule-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+    .rule-card {
+      padding: 40px;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .rule-card.dark { background: var(--ink); }
+    .rule-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .rule-status.ok   { color: #5C8B5C; }
+    .rule-status.bad  { color: #B05C5C; }
+    .rule-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .rule-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .rule-card.dark .rule-desc { color: rgba(255,255,255,0.45); }
+    .rule-example {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(26,26,26,0.08);
+    }
+    .rule-card.dark .rule-example { border-color: rgba(255,255,255,0.06); }
+
+    /* LOGO USAGE */
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+    .logo-use {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-use svg {
+      width: 220px; height: auto;
+    }
+    .logo-use-label {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.4;
+    }
+
+    /* CLEARSPACE */
+    .clearspace-demo {
+      background: var(--cream);
+      padding: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+    .clearspace-inner {
+      position: relative;
+      display: inline-block;
+    }
+    .clearspace-inner img {
+      width: 80px; height: 80px;
+      object-fit: contain;
+      filter: brightness(0);
+      display: block;
+    }
+    .clearspace-box {
+      position: absolute;
+      inset: -24px;
+      border: 1px dashed rgba(26,26,26,0.2);
+    }
+    .clearspace-arrow {
+      position: absolute;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--rose);
+      font-weight: 400;
+    }
+    .clearspace-arrow.top    { top: -40px; left: 50%; transform: translateX(-50%); }
+    .clearspace-arrow.bottom { bottom: -40px; left: 50%; transform: translateX(-50%); }
+    .clearspace-arrow.left   { left: -56px; top: 50%; transform: translateY(-50%); }
+    .clearspace-arrow.right  { right: -56px; top: 50%; transform: translateY(-50%); }
+
+    /* COLOR SECTION */
+    .color-system {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2px;
+    }
+    .color-block {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 280px;
+    }
+    .color-name {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+    .color-role {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 16px;
+    }
+    .color-values { display: flex; flex-direction: column; gap: 4px; }
+    .color-val { font-size: 11px; opacity: 0.6; font-weight: 300; letter-spacing: 0.04em; }
+
+    /* TYPOGRAPHY SECTION */
+    .font-showcase {
+      background: var(--cream);
+      padding: 64px 80px;
+      margin-bottom: 2px;
+    }
+    .font-name {
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .font-hero {
+      font-family: var(--serif);
+      font-size: clamp(48px, 8vw, 120px);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+    .font-hero em { font-style: italic; color: rgba(26,26,26,0.4); }
+    .font-chars {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .font-showcase-sans {
+      background: var(--ink);
+      padding: 64px 80px;
+      margin-bottom: 2px;
+    }
+    .font-hero-sans {
+      font-family: var(--sans);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 200;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+    .font-hero-sans span { opacity: 0.2; }
+    .font-chars-sans {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.08em;
+    }
+
+    /* TYPE PAIRING */
+    .type-pairing {
+      background: var(--cream);
+      padding: 64px 80px;
+    }
+    .pairing-example {
+      max-width: 560px;
+    }
+    .pairing-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .pairing-heading {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .pairing-heading em { font-style: italic; }
+    .pairing-body {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* TONE OF VOICE */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .voice-card {
+      background: var(--cream);
+      padding: 48px 40px;
+    }
+    .voice-card.alt { background: var(--white); }
+    .voice-icon {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+    .voice-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+    .voice-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .voice-example {
+      border-left: 2px solid var(--rose);
+      padding-left: 16px;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* DON'T LIST */
+    .dont-list {
+      background: var(--ink);
+      padding: 64px 80px;
+    }
+    .dont-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 40px;
+    }
+    .dont-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      align-items: flex-start;
+    }
+    .dont-item:last-child { border-bottom: none; }
+    .dont-x {
+      width: 20px; height: 20px;
+      border: 1px solid rgba(176,92,92,0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #B05C5C;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .dont-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+    .dont-text strong { color: rgba(255,255,255,0.8); font-weight: 400; }
+
+    /* PHOTOGRAPHY */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+    .photo-cell {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-cell img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px 20px 20px;
+      background: linear-gradient(to top, rgba(26,26,26,0.7), transparent);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .photo-principles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .photo-principle {
+      background: var(--cream);
+      padding: 32px 28px;
+    }
+    .pp-num {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: rgba(26,26,26,0.1);
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+    .pp-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .pp-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* BACK COVER */
+    .back-cover {
+      background: var(--ink);
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+      text-align: center;
+    }
+    .back-cover img {
+      width: 80px; height: 80px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.8;
+      margin-bottom: 32px;
+    }
+    .back-cover-name {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .back-cover-url {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.2);
+    }
+    .back-cover-line {
+      width: 1px;
+      height: 60px;
+      background: rgba(255,255,255,0.1);
+      margin: 32px auto;
+    }
+    .back-cover-version {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="./logo.png" alt="Ferragial">
+    <span>Ferragial</span>
+  </div>
+  <p class="sidebar-title">Manual de Marca</p>
+  <nav>
+    <a href="#intro">Introdução</a>
+    <a href="#logo">Logótipo</a>
+    <a href="#cores">Cores</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#voz">Tom de Voz</a>
+    <a href="#fotografia">Fotografia</a>
+    <a href="#proibicoes">Proibições</a>
+  </nav>
+  <div class="sidebar-footer">
+    Manual de Marca<br>
+    Versão 1.0 — 2025
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+  <!-- COVER -->
+  <section class="cover" id="intro">
+    <div class="cover-num">F</div>
+    <p class="cover-label">Manual de Marca — 2025</p>
+    <h1 class="cover-title">A voz,<br>o olhar,<br><em>o Ferragial.</em></h1>
+    <div class="cover-line"></div>
+    <p class="cover-sub">Este documento define como a marca Ferragial se apresenta ao mundo. Cada detalhe conta — da cor à palavra, da foto ao espaço em branco.</p>
+  </section>
+
+  <!-- 1. LOGÓTIPO -->
+  <section class="chapter" id="logo">
+    <div class="chapter-header">
+      <div class="chapter-num">01</div>
+      <div class="chapter-meta">
+        <p class="chapter-tag">Identidade</p>
+        <h2 class="chapter-title">Logótipo &amp;<br>Símbolo</h2>
+      </div>
+    </div>
+
+    <!-- Versões -->
+    <div class="logo-row" style="margin-bottom:2px">
+      <div class="logo-use" style="background:var(--white); border:1px solid rgba(26,26,26,0.06)">
+        <img src="./logo.png" alt="" style="filter:brightness(0)">
+        <p class="logo-use-label">Principal — Tinta sobre branco</p>
+      </div>
+      <div class="logo-use" style="background:var(--cream)">
+        <img src="./logo.png" alt="" style="filter:brightness(0)">
+        <p class="logo-use-label">Secundária — Tinta sobre creme</p>
+      </div>
+      <div class="logo-use" style="background:var(--ink)">
+        <img src="./logo.png" alt="" style="filter:brightness(0) invert(1)">
+        <p class="logo-use-label" style="color:rgba(255,255,255,0.35)">Invertida — Branco sobre tinta</p>
+      </div>
+    </div>
+
+    <!-- Clearspace -->
+    <div class="clearspace-demo">
+      <div class="clearspace-inner">
+        <img src="./logo.png" alt="">
+        <div class="clearspace-box"></div>
+        <span class="clearspace-arrow top">× x</span>
+        <span class="clearspace-arrow bottom">× x</span>
+        <span class="clearspace-arrow left">× x</span>
+        <span class="clearspace-arrow right">× x</span>
+      </div>
+    </div>
+    <div style="background:var(--cream);padding:32px 40px;margin-bottom:2px">
+      <p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.7;max-width:600px">
+        <strong style="color:var(--ink);font-weight:400">Espaço de protecção:</strong> Mantenha sempre uma área de isolamento mínima de <em>× x</em> em torno do logótipo, onde <em>x</em> é igual à altura da letra "F" do símbolo. Nenhum elemento pode invadir esta zona.
+      </p>
+    </div>
+
+    <!-- Proibições do logo -->
+    <div class="rule-block">
+      <div class="rule-card">
+        <span class="rule-status bad">Proibido</span>
+        <p class="rule-desc">Não distorça, estique ou comprima o logótipo em nenhuma direção.</p>
+        <div class="rule-example">
+          <img src="./logo.png" alt="" style="width:60px;filter:brightness(0);transform:scaleX(1.6);opacity:0.4">
+        </div>
+      </div>
+      <div class="rule-card">
+        <span class="rule-status bad">Proibido</span>
+        <p class="rule-desc">Não aplique sombras, contornos, gradientes ou efeitos decorativos sobre o logótipo.</p>
+        <div class="rule-example">
+          <img src="./logo.png" alt="" style="width:60px;filter:brightness(0) drop-shadow(4px 4px 8px rgba(232,196,191,0.8));opacity:0.6">
+        </div>
+      </div>
+      <div class="rule-card">
+        <span class="rule-status bad">Proibido</span>
+        <p class="rule-desc">Não use o logótipo em fundos que comprometam o contraste ou legibilidade.</p>
+        <div class="rule-example" style="background:linear-gradient(135deg,#E8C4BF,#F5F0E8);padding:16px;display:flex;align-items:center;justify-content:center">
+          <img src="./logo.png" alt="" style="width:60px;filter:none;opacity:0.5">
+        </div>
+      </div>
+      <div class="rule-card">
+        <span class="rule-status ok">Correcto</span>
+        <p class="rule-desc">Sempre use o logótipo em versão tinta pura sobre fundos claros, ou branco sobre fundos escuros.</p>
+        <div class="rule-example" style="display:flex;align-items:center;gap:16px">
+          <img src="./logo.png" alt="" style="width:48px;filter:brightness(0)">
+          <div style="width:64px;height:64px;background:var(--ink);display:flex;align-items:center;justify-content:center">
+            <img src="./logo.png" alt="" style="width:40px;filter:brightness(0) invert(1)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CORES -->
+  <section class="chapter" id="cores" style="background:var(--cream)">
+    <div class="chapter-header">
+      <div class="chapter-num" style="color:rgba(26,26,26,0.05)">02</div>
+      <div class="chapter-meta">
+        <p class="chapter-tag">Sistema cromático</p>
+        <h2 class="chapter-title">Paleta de<br>Cores</h2>
+      </div>
+    </div>
+
+    <div class="color-system" style="margin-bottom:2px">
+      <div class="color-block" style="background:var(--ink)">
+        <div class="color-name" style="color:var(--white)">Tinta</div>
+        <div class="color-role" style="color:rgba(255,255,255,0.4)">Cor principal</div>
+        <div class="color-values">
+          <span class="color-val" style="color:rgba(255,255,255,0.4)">#1A1A1A</span>
+          <span class="color-val" style="color:rgba(255,255,255,0.4)">RGB 26 26 26</span>
+          <span class="color-val" style="color:rgba(255,255,255,0.4)">CMYK 0 0 0 90</span>
+        </div>
+      </div>
+      <div class="color-block" style="background:var(--cream)">
+        <div class="color-name">Creme</div>
+        <div class="color-role">Fundo principal</div>
+        <div class="color-values">
+          <span class="color-val">#F5F0E8</span>
+          <span class="color-val">RGB 245 240 232</span>
+          <span class="color-val">CMYK 0 2 5 4</span>
+        </div>
+      </div>
+      <div class="color-block" style="background:var(--white);border:1px solid rgba(26,26,26,0.06)">
+        <div class="color-name">Branco</div>
+        <div class="color-role">Fundo alternativo</div>
+        <div class="color-values">
+          <span class="color-val">#FFFFFF</span>
+          <span class="color-val">RGB 255 255 255</span>
+          <span class="color-val">CMYK 0 0 0 0</span>
+        </div>
+      </div>
+    </div>
+    <div class="color-system">
+      <div class="color-block" style="background:var(--rose)">
+        <div class="color-name">Rosa</div>
+        <div class="color-role">Acento — usar com contenção</div>
+        <div class="color-values">
+          <span class="color-val">#E8C4BF</span>
+          <span class="color-val">RGB 232 196 191</span>
+          <span class="color-val">CMYK 0 15 18 9</span>
+        </div>
+      </div>
+      <div class="color-block" style="background:#6B6B6B">
+        <div class="color-name" style="color:var(--white)">Cinza</div>
+        <div class="color-role" style="color:rgba(255,255,255,0.4)">Texto secundário</div>
+        <div class="color-values">
+          <span class="color-val" style="color:rgba(255,255,255,0.5)">#6B6B6B</span>
+          <span class="color-val" style="color:rgba(255,255,255,0.5)">RGB 107 107 107</span>
+        </div>
+      </div>
+      <div class="color-block" style="background:var(--cream)">
+        <p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.7">
+          O rosa <strong style="color:var(--ink);font-weight:400">#E8C4BF</strong> é o único acento cromático. Use-o exclusivamente em elementos decorativos pontuais — nunca em texto principal, logótipos ou fundos extensos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TIPOGRAFIA -->
+  <section class="chapter" id="tipografia">
+    <div class="chapter-header">
+      <div class="chapter-num">03</div>
+      <div class="chapter-meta">
+        <p class="chapter-tag">Sistema tipográfico</p>
+        <h2 class="chapter-title">Tipografia</h2>
+      </div>
+    </div>
+
+    <div class="font-showcase">
+      <p class="font-name">Cormorant Garamond — Títulos, headings, citações</p>
+      <div class="font-hero">Beleza<br><em>sem excessos.</em></div>
+      <p class="font-chars">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>a b c d e f g h i j k l m n o p q r s t u v w x y z  0 1 2 3 4 5 6 7 8 9</p>
+    </div>
+
+    <div class="font-showcase-sans">
+      <p class="font-name" style="color:rgba(255,255,255,0.3)">DM Sans — Corpo de texto, interface, legendas</p>
+      <div class="font-hero-sans">Chiado,<br>Lisboa. <span>PT</span></div>
+      <p class="font-chars-sans">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z · 0 1 2 3 4 5 6 7 8 9</p>
+    </div>
+
+    <div class="type-pairing">
+      <div class="pairing-example">
+        <p class="pairing-label">Exemplo de composição tipográfica</p>
+        <h3 class="pairing-heading">Cada cabelo conta<br><em>uma história única.</em></h3>
+        <p class="pairing-body">No Ferragial, o tempo que dedica ao seu cabelo é tempo dedicado a si. Com mais de 20 anos de experiência no Chiado, a nossa equipa domina a arte de transformar com respeito e técnica.</p>
+      </div>
+    </div>
+
+    <!-- Hierarquia -->
+    <div style="background:var(--white);padding:64px 80px">
+      <p style="font-size:9px;letter-spacing:0.24em;text-transform:uppercase;color:var(--muted);margin-bottom:40px">Hierarquia tipográfica</p>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="display:flex;align-items:baseline;gap:32px;padding:20px 0;border-bottom:1px solid rgba(26,26,26,0.06)">
+          <span style="font-size:9px;color:var(--light);letter-spacing:0.1em;width:100px;flex-shrink:0">Hero / Display</span>
+          <span style="font-family:var(--serif);font-size:52px;font-weight:300;line-height:1">Ferragial</span>
+          <span style="font-size:9px;color:var(--light);margin-left:auto">Cormorant 300 · 72–96px</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:32px;padding:20px 0;border-bottom:1px solid rgba(26,26,26,0.06)">
+          <span style="font-size:9px;color:var(--light);letter-spacing:0.1em;width:100px;flex-shrink:0">Título H1</span>
+          <span style="font-family:var(--serif);font-size:36px;font-weight:300">Cada cabelo, uma história.</span>
+          <span style="font-size:9px;color:var(--light);margin-left:auto">Cormorant 300 · 40–52px</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:32px;padding:20px 0;border-bottom:1px solid rgba(26,26,26,0.06)">
+          <span style="font-size:9px;color:var(--light);letter-spacing:0.1em;width:100px;flex-shrink:0">Título H2</span>
+          <span style="font-family:var(--serif);font-size:26px;font-weight:300">Serviços &amp; Tratamentos</span>
+          <span style="font-size:9px;color:var(--light);margin-left:auto">Cormorant 300 · 28–36px</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:32px;padding:20px 0;border-bottom:1px solid rgba(26,26,26,0.06)">
+          <span style="font-size:9px;color:var(--light);letter-spacing:0.1em;width:100px;flex-shrink:0">Label</span>
+          <span style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)">Manifesto · Equipa · Portfólio</span>
+          <span style="font-size:9px;color:var(--light);margin-left:auto">DM Sans 400 · 9–11px caps</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:32px;padding:20px 0;border-bottom:1px solid rgba(26,26,26,0.06)">
+          <span style="font-size:9px;color:var(--light);letter-spacing:0.1em;width:100px;flex-shrink:0">Corpo</span>
+          <span style="font-size:15px;font-weight:300;color:var(--muted)">Há mais de 20 anos no Chiado.</span>
+          <span style="font-size:9px;color:var(--light);margin-left:auto">DM Sans 300 · 15–16px</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:32px;padding:20px 0">
+          <span style="font-size:9px;color:var(--light);letter-spacing:0.1em;width:100px;flex-shrink:0">Botão / UI</span>
+          <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;font-weight:400">Marcar consulta</span>
+          <span style="font-size:9px;color:var(--light);margin-left:auto">DM Sans 400 · 10px caps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TOM DE VOZ -->
+  <section class="chapter" id="voz" style="background:var(--cream)">
+    <div class="chapter-header">
+      <div class="chapter-num" style="color:rgba(26,26,26,0.05)">04</div>
+      <div class="chapter-meta">
+        <p class="chapter-tag">Comunicação</p>
+        <h2 class="chapter-title">Tom de Voz</h2>
+      </div>
+    </div>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-icon">—</div>
+        <h3 class="voice-title">Contenção elegante</h3>
+        <p class="voice-desc">Dizemos o essencial. Sem hipérboles, sem exclamações, sem promessas exageradas. A qualidade fala por si.</p>
+        <p class="voice-example">"Cada cabelo, uma história."</p>
+      </div>
+      <div class="voice-card alt">
+        <div class="voice-icon" style="font-style:italic">p.</div>
+        <h3 class="voice-title">Proximidade discreta</h3>
+        <p class="voice-desc">Falamos com o cliente de forma directa mas refinada. Quente sem ser informal, próximo sem ser coloquial.</p>
+        <p class="voice-example">"O seu cabelo merece este cuidado."</p>
+      </div>
+      <div class="voice-card alt">
+        <div class="voice-icon">∞</div>
+        <h3 class="voice-title">Profundidade de ofício</h3>
+        <p class="voice-desc">Comunicamos com a autoridade de 20+ anos de experiência. Não explicamos, afirmamos com confiança.</p>
+        <p class="voice-example">"Dominamos a arte da coloração natural."</p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-icon" style="color:var(--rose)">·</div>
+        <h3 class="voice-title">Sensibilidade estética</h3>
+        <p class="voice-desc">A nossa linguagem é visual mesmo em texto. Usamos imagens poéticas, pausas, e o itálico para criar ritmo.</p>
+        <p class="voice-example">"Há mais de 20 anos,<br><em>o mesmo rigor.</em>"</p>
+      </div>
+    </div>
+
+    <!-- Exemplo comparativo -->
+    <div style="background:var(--white);padding:64px 80px;margin-top:2px">
+      <p style="font-size:9px;letter-spacing:0.24em;text-transform:uppercase;color:var(--muted);margin-bottom:40px">Comparação de tom</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+        <div>
+          <p style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:#B05C5C;margin-bottom:16px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block"></span>Não escrever assim</p>
+          <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.8;font-style:italic;opacity:0.6">"🌟 INCRÍVEL transformação! O seu cabelo vai BRILHAR como nunca! Venha já!!! Não perca esta oportunidade única de se sentir DIVA!!!"</p>
+        </div>
+        <div>
+          <p style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:#5C8B5C;margin-bottom:16px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block"></span>Voz Ferragial</p>
+          <p style="font-size:15px;font-weight:300;color:var(--ink);line-height:1.8">"Uma coloração que acompanha a luz natural do seu rosto. Marque a sua consulta — a transformação começa com uma conversa."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOTOGRAFIA -->
+  <section class="chapter" id="fotografia">
+    <div class="chapter-header">
+      <div class="chapter-num">05</div>
+      <div class="chapter-meta">
+        <p class="chapter-tag">Direcção visual</p>
+        <h2 class="chapter-title">Linguagem<br>Fotográfica</h2>
+      </div>
+    </div>
+
+    <div class="photo-grid">
+      <div class="photo-cell">
+        <img src="./fotos%20modelos/641859608_18075986960574423_2174786595709295053_n.jpg" alt="Exemplo de fotografia Ferragial">
+        <p class="photo-caption">Ambiente natural · luz orgânica</p>
+      </div>
+      <div class="photo-cell">
+        <img src="./fotos%20modelos/499881929_18045562439574423_8356937653351715462_n.jpg" alt="">
+        <p class="photo-caption">Detalhe do cabelo · textura</p>
+      </div>
+      <div class="photo-cell">
+        <img src="./fotos%20modelos/654362439_18095783651005352_2996155999231851493_n.jpg" alt="">
+        <p class="photo-caption">Resultado final · movimento</p>
+      </div>
+    </div>
+
+    <div class="photo-principles" style="margin-top:2px">
+      <div class="photo-principle">
+        <div class="pp-num">01</div>
+        <p class="pp-title">Luz natural</p>
+        <p class="pp-desc">Prefira sempre luz ambiente e orgânica. Evite flash directo ou luz artificial dura.</p>
+      </div>
+      <div class="photo-principle" style="background:var(--white)">
+        <div class="pp-num">02</div>
+        <p class="pp-title">Autenticidade</p>
+        <p class="pp-desc">Mostre o trabalho real. Fotos de clientes reais no salão têm mais valor que stock photography.</p>
+      </div>
+      <div class="photo-principle">
+        <div class="pp-num">03</div>
+        <p class="pp-title">Foco no cabelo</p>
+        <p class="pp-desc">O cabelo é o protagonista. Enquadre para destacar textura, brilho e a qualidade do trabalho.</p>
+      </div>
+      <div class="photo-principle" style="background:var(--white)">
+        <div class="pp-num">04</div>
+        <p class="pp-title">Sem filtros agressivos</p>
+        <p class="pp-desc">Edição subtil apenas. Evite filtros que alterem drasticamente a cor natural do cabelo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROIBIÇÕES -->
+  <section class="chapter" id="proibicoes" style="padding:0">
+    <div class="dont-list">
+      <h2 class="dont-title">O que nunca fazer<br><em style="font-family:var(--serif);font-weight:300">com a marca Ferragial.</em></h2>
+      <div class="dont-item">
+        <div class="dont-x">×</div>
+        <p class="dont-text"><strong>Não use fontes diferentes</strong> das definidas neste manual. Especialmente fontes display decorativas, scripts ou fontes de sistema como Arial ou Helvetica.</p>
+      </div>
+      <div class="dont-item">
+        <div class="dont-x">×</div>
+        <p class="dont-text"><strong>Não use cores fora da paleta oficial.</strong> Especialmente gradientes coloridos, roxos, azuis ou qualquer cor saturada não definida neste documento.</p>
+      </div>
+      <div class="dont-item">
+        <div class="dont-x">×</div>
+        <p class="dont-text"><strong>Não use emojis</strong> em comunicação oficial da marca — site, email, materiais impressos ou posts institucionais.</p>
+      </div>
+      <div class="dont-item">
+        <div class="dont-x">×</div>
+        <p class="dont-text"><strong>Não use o tom exclamativo</strong> com pontos de exclamação múltiplos, maiúsculas gritantes ou linguagem de urgência artificial.</p>
+      </div>
+      <div class="dont-item">
+        <div class="dont-x">×</div>
+        <p class="dont-text"><strong>Não altere proporções do logótipo</strong> nem adicione efeitos visuais, sombras, brilhos ou sobreposições sobre ele.</p>
+      </div>
+      <div class="dont-item">
+        <div class="dont-x">×</div>
+        <p class="dont-text"><strong>Não use fotografias de stock</strong> genéricas para representar os serviços do salão. Use sempre fotografias reais do trabalho Ferragial.</p>
+      </div>
+      <div class="dont-item">
+        <div class="dont-x">×</div>
+        <p class="dont-text"><strong>Não misture estilos fotográficos</strong> muito distintos numa mesma comunicação. Mantenha coerência de luz, enquadramento e pós-produção.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK COVER -->
+  <div class="back-cover">
+    <img src="./logo.png" alt="Ferragial">
+    <p class="back-cover-name">Ferragial</p>
+    <p class="back-cover-url">ferragial.com</p>
+    <div class="back-cover-line"></div>
+    <p class="back-cover-version">Manual de Marca · Versão 1.0 · 2025</p>
+  </div>
+
+</main>
+<script>
+  const LOGO_SVG = `<svg viewBox="0 0 520 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:220px;height:auto">
+    <text x="260" y="70" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="72" font-weight="500" letter-spacing="10" fill="currentColor">FERRAGIAL</text>
+  </svg>`;
+
+  document.querySelectorAll('img[src="./logo.png"]').forEach(img => {
+    const div = document.createElement('div');
+    div.innerHTML = LOGO_SVG;
+    const svg = div.firstElementChild;
+
+    // Copy over inline styles that affect display
+    const style = img.getAttribute('style') || '';
+
+    // Size
+    if (style.includes('width:60px'))  { svg.style.width = '60px';  svg.style.height = '60px'; }
+    if (style.includes('width:48px'))  { svg.style.width = '48px';  svg.style.height = '48px'; }
+    if (style.includes('width:40px'))  { svg.style.width = '40px';  svg.style.height = '40px'; }
+    if (style.includes('width:80px'))  { svg.style.width = '80px';  svg.style.height = '80px'; }
+
+    // Color from filter
+    if (style.includes('invert(1)'))   svg.style.color = 'var(--white)';
+    else if (style.includes('brightness(0)')) svg.style.color = 'var(--ink)';
+
+    // Effects for "don't do this" examples
+    if (style.includes('scaleX(1.6)')) svg.style.transform = 'scaleX(1.6)';
+    if (style.includes('opacity:0.4')) svg.style.opacity = '0.4';
+    if (style.includes('opacity:0.5')) svg.style.opacity = '0.5';
+    if (style.includes('opacity:0.6')) svg.style.opacity = '0.6';
+    if (style.includes('drop-shadow')) svg.style.filter = 'drop-shadow(4px 4px 8px rgba(232,196,191,0.9))';
+
+    // Back cover
+    if (img.closest('.back-cover')) {
+      svg.style.width = '80px';
+      svg.style.height = '80px';
+      svg.style.color = 'var(--white)';
+      svg.style.opacity = '0.8';
+    }
+
+    // Sidebar logo
+    if (img.closest('.sidebar-logo')) {
+      svg.style.width = '36px';
+      svg.style.height = '36px';
+      svg.style.color = 'var(--white)';
+    }
+
+    // Clearspace demo - dark ink
+    if (img.closest('.clearspace-inner')) svg.style.color = 'var(--ink)';
+
+    img.replaceWith(svg);
+  });
+</script>
+</body>
+</html>
